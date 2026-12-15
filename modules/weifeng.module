@@ -1,0 +1,15 @@
+#!name=威锋去广告
+#!desc=移除开屏广告、信息流广告、文末广告、首页轮播图推广。 【1 个响应脚本动作、1 个请求脚本动作】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPForum.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/WPForum_remove_ads.lpx
+
+[Script]
+威锋去广告-请求 = type=http-request,pattern=^https:\/\/api\.wfdata\.club\/v2\/yesfeng\/yesList\?,requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/weifeng-req.js
+威锋去广告-响应 = type=http-response,pattern=^https:\/\/api\.wfdata\.club\/v2\/yesfeng\/slideshow\?,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/weifeng-resp.js
+
+[MITM]
+hostname = %APPEND% api.wfdata.club

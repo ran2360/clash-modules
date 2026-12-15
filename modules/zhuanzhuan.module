@@ -1,0 +1,15 @@
+#!name=转转去广告
+#!desc=移除开屏广告、应用内悬浮窗、信息流推广、商品推荐、首页弹窗，精简我的页面。 【9 个响应脚本动作、7 个请求脚本动作】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZhuanZhuan.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/ZhuanZhuan_remove_ads.lpx
+
+[Script]
+转转去广告-请求 = type=http-request,pattern=^(?:https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$|https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\?|https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\?|https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$|https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/zhuanzhuan-req.js
+转转去广告-响应 = type=http-response,pattern=^(?:https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?|https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\?|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\?|https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\?|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\?|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\?|https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$|https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$),requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/zhuanzhuan-resp.js
+
+[MITM]
+hostname = %APPEND% app.zhuanzhuan.com

@@ -1,0 +1,18 @@
+#!name=12306去广告
+#!desc=过滤12306应用内广告及开屏广告 【1 条域名规则、1 个响应脚本动作、1 个外部脚本】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx
+
+[Rule]
+DOMAIN,ad.12306.cn,REJECT
+
+[Script]
+12306去广告-响应 = type=http-response,pattern=^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/12306-resp.js
+12306去广告-0 = type=http-request,pattern=^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js
+
+[MITM]
+hostname = %APPEND% ad.12306.cn, mobile.12306.cn

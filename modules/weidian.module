@@ -1,0 +1,16 @@
+#!name=微店去广告
+#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。 【12 个请求脚本动作、2 个外部脚本】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/Weidian_remove_ads.lpx
+
+[Script]
+微店去广告-请求 = type=http-request,pattern=^(?:https:\/\/thor\.weidian\.com\/ares\/home\.splash\/|https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/|https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/|https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/|https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/|https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/|https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/|https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/weidian-req.js
+微店去广告-0 = type=http-response,pattern=^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Weidian/getAppConfig.js
+微店去广告-1 = type=http-response,pattern=^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Weidian/wallet.js
+
+[MITM]
+hostname = %APPEND% thor.weidian.com

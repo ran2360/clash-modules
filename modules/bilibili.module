@@ -1,0 +1,26 @@
+#!name=哔哩哔哩去广告
+#!desc=过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。 空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。 【5 条域名规则、18 个响应脚本动作、2 个请求脚本动作、4 个外部脚本】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx
+
+[Rule]
+DOMAIN,bsbsb.top,REJECT
+DOMAIN,api.biliapi.com,REJECT
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,api.biliapi.net,REJECT
+DOMAIN,app.biliapi.net,REJECT
+
+[Script]
+哔哩哔哩去广告-请求 = type=http-request,pattern=^(?:https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\?|https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/bilibili-req.js
+哔哩哔哩去广告-响应 = type=http-response,pattern=^(?:https:\/\/api\.bilibili\.com\/x\/pd-proxy\/tracker\?|https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(show|event\/list2)\?|https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\?|https:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2\?|https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?|https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\?|https:\/\/api\.bilibili\.com\/pgc\/view\/v2\/app\/season\?|https:\/\/api\.bilibili\.com\/pgc\/page\/channel\?|https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\?|https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\?|https:\/\/api\.live\.bilibili\.com\/xlive\/open-interface\/v2\/tracker\/conf\?|https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?|https:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(\/ipad)?\?|https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?|https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$|https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$|https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$|https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/DefaultWords)|view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(PlayPause|ViewEndPage))$),requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/bilibili-resp.js
+哔哩哔哩去广告-0 = type=http-request,pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js
+哔哩哔哩去广告-1 = type=http-request,pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js
+哔哩哔哩去广告-2 = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js
+哔哩哔哩去广告-3 = type=http-response,pattern=^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\?,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js
+
+[MITM]
+hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com

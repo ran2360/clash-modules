@@ -1,0 +1,15 @@
+#!name=酷狗概念版去广告
+#!desc=移除广告服务模块、播放器广告，精简乐库及搜索页面。 【1 个响应脚本动作、9 个请求脚本动作】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGouYouth.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/KuGouYouth_remove_ads.lpx
+
+[Script]
+酷狗概念版去广告-请求 = type=http-request,pattern=^(?:https:\/\/gateway\.kugou\.com\/ads\.service\/|https:\/\/gateway\.kugou\.com\/youth\/v1\/start_img\/last\?|https:\/\/gateway\.kugou\.com\/ads\.gateway\/|http:\/\/mobilelog\.kugou\.com\/adtrackconfig\.json$|https:\/\/gateway\.kugou\.com\/youth\/v1\/experiment\/get_params\?|https:\/\/gateway\.kugou\.com\/youth\/api\/user\/v1\/init\?|https:\/\/gateway\.kugou\.com\/youth\/v2\/activity\/task_list\?|https:\/\/gateway\.kugou\.com\/youth\/v1\/channel\/tab_list\?|https:\/\/gateway\.kugou\.com\/goddess\/v1\/content\/biz_list\?),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/kugouyouth-req.js
+酷狗概念版去广告-响应 = type=http-response,pattern=^https:\/\/gateway\.kugou\.com\/youth\/v1\/yueku\/tab\?,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/kugouyouth-resp.js
+
+[MITM]
+hostname = %APPEND% gateway.kugou.com

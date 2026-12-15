@@ -1,0 +1,16 @@
+#!name=京东去广告
+#!desc=移除京东开屏广告，精简我的页面产品推广。 【1 个响应脚本动作、1 个请求脚本动作、1 个外部脚本】
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!tag=去广告
+#!system=ios
+#!date=2026-12-15
+#!source=https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx
+
+[Script]
+京东去广告-请求 = type=http-request,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/jd-req.js
+京东去广告-响应 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/jd-resp.js
+京东去广告-0 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

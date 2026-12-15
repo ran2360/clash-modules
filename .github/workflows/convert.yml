@@ -1,0 +1,66 @@
+name: convert
+
+on:
+  # 每 6 小时检测一次上游是否变更
+  schedule:
+    - cron: '17 */6 * * *'
+  # 手动触发
+  workflow_dispatch:
+  # 自己改动转换规则时立即跑
+  push:
+    branches: [main]
+    paths:
+      - 'convert.js'
+      - 'config.js'
+      - 'lib/**'
+      - '.github/workflows/convert.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 转换上游插件
+        run: node convert.js
+
+      - name: 校验产物
+        run: |
+          set -e
+          n=0
+          for f in modules/*.js; do
+            node --check "$f"
+            n=$((n+1))
+          done
+          echo "语法校验通过: $n 个脚本"
+          ls -1 modules/*.module | wc -l
+
+      - name: 提交变更
+        run: |
+          set -e
+          git config user.name  "auto-convert"
+          git config user.email "auto-convert@users.noreply.github.com"
+          git add modules/
+          if git diff --cached --quiet; then
+            echo "上游无变更"
+          else
+            STAMP=$(date -u '+%Y-%m-%d %H:%M UTC')
+            git commit -m "chore: 同步上游 ${STAMP}"
+            git push
+            echo "已推送"
+          fi
