@@ -243,9 +243,24 @@ function genScript(entries, slug, jqSources) {
 }
 
 /* ============================ 主转换 ============================ */
+async function fetchFirst(plugin) {
+  const list = plugin.sources || (plugin.url ? [plugin.url] : []);
+  const errs = [];
+  for (const u of list) {
+    try {
+      const t = await fetchText(u);
+      if (!t || t.length < 20) throw new Error('内容过短');
+      return { text: t, from: u };
+    } catch (e) {
+      errs.push(`${u.replace(/^https?:\/\//, '').slice(0, 60)} → ${e.message}`);
+    }
+  }
+  throw new Error('全部源失败: ' + errs.join(' ; '));
+}
+
 async function convertOne(plugin) {
-  const src = await fetchText(plugin.url);
-  const { meta, segs } = parseLoon(src);
+  const src = await fetchFirst(plugin);
+  const { meta, segs } = parseLoon(src.text);
 
   const policy = plugin.policy || 'REJECT';
   const { out: rules, skip: ruleSkip } = convertRules(segs['rule'] || [], policy);

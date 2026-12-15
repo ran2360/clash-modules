@@ -5,12 +5,12 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx
+#!source=undefined
 
 [Script]
 京东去广告-请求 = type=http-request,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/jd-req.js
 京东去广告-响应 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig,requires-body=true,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/jd-resp.js
-京东去广告-0 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js
+京东去广告-0 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),requires-body=true,timeout=10,script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/Kelee/JD_remove_ads/kelee_JD_remove_ads.js
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

@@ -1,87 +1,245 @@
 [
   {
     "slug": "meiyou",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 2,
+    "urlRewrite": 1,
+    "scripts": 0,
+    "reqActions": 0,
+    "respActions": 1,
+    "mitm": 3,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "jd",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 1,
+    "reqActions": 1,
+    "respActions": 1,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": [
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/\\w{32}\\.jddebug\\.com\\/diagnose\\?\", REJECT"
+    ]
   },
   {
     "slug": "pinduoduo",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 15,
+    "urlRewrite": 0,
+    "scripts": 1,
+    "reqActions": 20,
+    "respActions": 8,
+    "mitm": 2,
+    "jq": 0,
+    "warnings": [
+      "规则跳过: AND/OR 无法等价 → AND, ((URL-REGEX, \"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/d(\\d)?\"), (USER-AGENT, \"*com.xunmeng.pinduoduo*\")), REJECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((URL-REGEX, \"^http:\\/\\/\\[[0-9a-fA-F:]+\\]\\/d(\\d)?\\?\"), (USER-AGENT, \"*com.xunmeng.pinduoduo*\")), REJECT"
+    ]
   },
   {
     "slug": "bilibili",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 5,
+    "urlRewrite": 0,
+    "scripts": 4,
+    "reqActions": 2,
+    "respActions": 18,
+    "mitm": 5,
+    "jq": 2,
+    "warnings": [
+      "规则跳过: AND/OR 无法等价 → AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-KEYWORD, tracker), (DOMAIN-KEYWORD, p2p)))), REJECT"
+    ]
   },
   {
     "slug": "12306",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 1,
+    "urlRewrite": 0,
+    "scripts": 1,
+    "reqActions": 0,
+    "respActions": 1,
+    "mitm": 2,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "amap",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 7,
+    "respActions": 16,
+    "mitm": 6,
+    "jq": 2,
+    "warnings": []
   },
   {
     "slug": "xunlei",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 0,
+    "respActions": 2,
+    "mitm": 2,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "weidian",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 2,
+    "reqActions": 12,
+    "respActions": 0,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "smzdm",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 1,
+    "urlRewrite": 1,
+    "scripts": 0,
+    "reqActions": 6,
+    "respActions": 15,
+    "mitm": 10,
+    "jq": 1,
+    "warnings": []
   },
   {
     "slug": "zhuanzhuan",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 7,
+    "respActions": 9,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "weifeng",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 1,
+    "respActions": 1,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "taobaotravel",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 5,
+    "respActions": 0,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "kugouyouth",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 0,
+    "scripts": 0,
+    "reqActions": 9,
+    "respActions": 1,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "picc",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 0,
+    "urlRewrite": 1,
+    "scripts": 2,
+    "reqActions": 2,
+    "respActions": 0,
+    "mitm": 1,
+    "jq": 0,
+    "warnings": []
   },
   {
     "slug": "keli-adfilter",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 21,
+    "urlRewrite": 40,
+    "scripts": 0,
+    "reqActions": 39,
+    "respActions": 3,
+    "mitm": 63,
+    "jq": 0,
+    "warnings": [
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns$\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/p\\.kuaidi100\\.com\\/mobile\\/mobileapi\\.do\", REJECT-DICT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/p\\.kuaidi100\\.com\\/advertisement\\/\", REJECT-DICT"
+    ]
   },
   {
     "slug": "block-httpdns",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 140,
+    "urlRewrite": 2,
+    "scripts": 0,
+    "reqActions": 4,
+    "respActions": 0,
+    "mitm": 4,
+    "jq": 0,
+    "warnings": [
+      "规则跳过: 非原生类型 USER-AGENT → USER-AGENT, \"httpdns*\", REJECT",
+      "规则跳过: 非原生类型 USER-AGENT → USER-AGENT, \"httpsdns*\", REJECT",
+      "规则跳过: 非原生类型 USER-AGENT → USER-AGENT, \"Httpdns*\", REJECT",
+      "规则跳过: 非原生类型 USER-AGENT → USER-AGENT, \"Httpsdns*\", REJECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((URL-REGEX, ^http:\\/\\/119\\.29\\.29\\.90\\/d\\?), (USER-AGENT, %E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)), DIRECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((URL-REGEX, ^http:\\/\\/119\\.28\\.28\\.90\\/d\\?), (USER-AGENT, %E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)), DIRECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\\/v?[0-9]+)?\\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\\?\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/\\[[0-9a-fA-F:]+\\](?:\\/v?[0-9]+)?\\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\\?\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/103\\.44\\.58\\.64\\/md\\?\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/xmc\\.ximalaya\\.com\\/xmlymain-login-web\\/login\\/\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/amdc\\.m\\.taobao\\.com\\/amdc\\/mobileDispatch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/47\\.246\\.103\\.9\\/amdc\\/mobileDispatch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/47\\.246\\.103\\.10\\/amdc\\/mobileDispatch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/59\\.82\\.113\\.10\\/amdc\\/mobileDispatch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/59\\.82\\.113\\.219\\/amdc\\/mobileDispatch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/103\\.37\\.155\\.60\\/fetch\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/api\\.weibo\\.cn\\/\\d+\\/httpdns\\/config\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/api\\.weibo\\.cn\\/httpdns\\/config\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, ^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/v\\d\\/resolv\\?, REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\\d+\\/httpdns\\/\", REJECT",
+      "规则跳过: 非原生类型 URL-REGEX → URL-REGEX, \"^http:\\/\\/\\[[0-9a-fA-F:]+\\]:\\d+\\/httpdns\\/\", REJECT"
+    ]
   },
   {
     "slug": "block-advertisers",
-    "ok": false,
-    "error": "HTTP 403"
+    "ok": true,
+    "rules": 342,
+    "urlRewrite": 4,
+    "scripts": 0,
+    "reqActions": 0,
+    "respActions": 0,
+    "mitm": 3,
+    "jq": 0,
+    "warnings": [
+      "规则跳过: AND/OR 无法等价 → AND, ((DOMAIN-KEYWORD, tnc), (OR, ((DOMAIN-SUFFIX, capcutapi.com), (DOMAIN-SUFFIX, zijieapi.com), (DOMAIN-SUFFIX, isnssdk.com), (DOMAIN-SUFFIX, toutiaoapi.com), (DOMAIN-SUFFIX, bytedance.com), (DOMAIN-SUFFIX, snssdk.com), (DOMAIN-SUFFIX, sgsnssdk.com)))), DIRECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((DOMAIN-KEYWORD, -ad-), (DOMAIN-SUFFIX, byteimg.com)), REJECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((DOMAIN-KEYWORD, ads), (DOMAIN-KEYWORD, -normal.zijieapi.com)), REJECT",
+      "规则跳过: AND/OR 无法等价 → AND, ((DOMAIN-KEYWORD, adash), (DOMAIN-SUFFIX, ut.taobao.com)), REJECT"
+    ]
   }
 ]

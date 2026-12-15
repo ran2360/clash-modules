@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx
+#!source=undefined
 
 [Rule]
 DOMAIN-KEYWORD,adstrategy,REJECT

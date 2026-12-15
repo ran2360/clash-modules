@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx
+#!source=undefined
 
 [Script]
 高德地图去广告-请求 = type=http-request,pattern=^(?:https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?|https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets\?|https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs\?|https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\?|https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?|https:\/\/m5\.amap\.com\/ws\/info_bff\/rankingCard\?|https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\?),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/amap-req.js

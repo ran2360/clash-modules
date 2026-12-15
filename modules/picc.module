@@ -5,15 +5,15 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=https://kelee.one/Tool/Loon/Lpx/PICC_Insurance_remove_ads.lpx
+#!source=undefined
 
 [URL Rewrite]
 ^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/h\/headlines\/queryHeadlines - reject
 
 [Script]
 中国人保去广告-请求 = type=http-request,pattern=^(?:https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/update\/startupPage\/v1|https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/guessYouLike\/v3),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/picc-req.js
-中国人保去广告-0 = type=http-response,pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js
-中国人保去广告-1 = type=http-response,pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3,requires-body=true,timeout=10,script-path=https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js
+中国人保去广告-0 = type=http-response,pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3,requires-body=true,timeout=10,script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/Kelee/PICC_Insurance_remove_ads/kelee_PICC_Insurance_remove_ads.js
+中国人保去广告-1 = type=http-response,pattern=^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3,requires-body=true,timeout=10,script-path=https://github.com/ifflagged/Romeo/raw/main/Modules/JavaScript/Kelee/PICC_Insurance_remove_ads/kelee_PICC_Insurance_remove_ads.js
 
 [MITM]
 hostname = %APPEND% zgrb.epicc.com.cn
