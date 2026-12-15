@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=undefined
+#!source=https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/Loon/Kelee/Weidian_remove_ads.lpx
 
 [Script]
 微店去广告-请求 = type=http-request,pattern=^(?:https:\/\/thor\.weidian\.com\/ares\/home\.splash\/|https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/|https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/|https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/|https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/|https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/|https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/|https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/|https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/weidian-req.js

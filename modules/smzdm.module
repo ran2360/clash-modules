@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=undefined
+#!source=https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/Loon/Kelee/smzdm_remove_ads.lpx
 
 [Rule]
 DOMAIN,adx-api.zdmimg.com,REJECT

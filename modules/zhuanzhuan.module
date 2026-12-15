@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=undefined
+#!source=https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/Loon/Kelee/ZhuanZhuan_remove_ads.lpx
 
 [Script]
 转转去广告-请求 = type=http-request,pattern=^(?:https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$|https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\?|https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\?|https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$|https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$|https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/zhuanzhuan-req.js

@@ -5,7 +5,7 @@
 #!tag=去广告
 #!system=ios
 #!date=2026-12-15
-#!source=undefined
+#!source=https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/Loon/Kelee/KuGouYouth_remove_ads.lpx
 
 [Script]
 酷狗概念版去广告-请求 = type=http-request,pattern=^(?:https:\/\/gateway\.kugou\.com\/ads\.service\/|https:\/\/gateway\.kugou\.com\/youth\/v1\/start_img\/last\?|https:\/\/gateway\.kugou\.com\/ads\.gateway\/|http:\/\/mobilelog\.kugou\.com\/adtrackconfig\.json$|https:\/\/gateway\.kugou\.com\/youth\/v1\/experiment\/get_params\?|https:\/\/gateway\.kugou\.com\/youth\/api\/user\/v1\/init\?|https:\/\/gateway\.kugou\.com\/youth\/v2\/activity\/task_list\?|https:\/\/gateway\.kugou\.com\/youth\/v1\/channel\/tab_list\?|https:\/\/gateway\.kugou\.com\/goddess\/v1\/content\/biz_list\?),requires-body=false,timeout=10,script-path=https://raw.githubusercontent.com/ran2360/clash-modules/main/modules/kugouyouth-req.js

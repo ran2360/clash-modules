@@ -460,7 +460,7 @@ async function convertOne(plugin) {
   L.push(`#!tag=去广告`);
   L.push(`#!system=ios`);
   L.push(`#!date=${new Date().toISOString().slice(0, 10)}`);
-  L.push(`#!source=${plugin.url}`);
+  L.push(`#!source=${src.from}`);
   L.push('');
 
   if (rules.length) { L.push('[Rule]'); rules.forEach(r => L.push(r)); L.push(''); }
